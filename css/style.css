@@ -1,0 +1,86 @@
+:root {
+  --leyland-red: #b91c1c;
+  --leyland-navy: #0f172a;
+  --leyland-gold: #f59e0b;
+  --surface-bg: #f8fafc;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--leyland-navy);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    max-width: 900px;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+.leyland-left {
+    background: linear-gradient(150deg, #0f172a 0%, #1e293b 60%, #b91c1c 100%);
+    color: #ffffff;
+    padding: 32px;
+}
+
+.brand-banner {
+  background: linear-gradient(135deg, var(--leyland-navy) 0%, #1e293b 65%, var(--leyland-red) 100%);
+  color: #ffffff;
+}
+
+.leyland-badge {
+  background-color: var(--leyland-gold);
+  color: var(--leyland-navy);
+  font-weight: 700;
+}
+
+.btn-leyland {
+  background-color: var(--leyland-red);
+  border-color: var(--leyland-red);
+  color: #ffffff;
+}
+
+.btn-leyland:hover {
+  background-color: #991b1b;
+  border-color: #991b1b;
+  color: #ffffff;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(48px, 1fr));
+  gap: 10px;
+  max-width: 340px;
+}
+
+.seat-btn {
+  padding: 10px 6px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seat-btn.booked {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.seat-btn.selected {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
