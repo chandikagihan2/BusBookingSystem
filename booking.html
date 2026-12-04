@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUSES_C.COM - Bookings</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">BUSES_C.COM</a>
+
+            <div class="d-flex align-items-center">
+                <div class="text-white text-end me-3">
+                    <div id="currentDate" class="small"></div>
+                    <div id="currentTime" class="fw-bold"></div>
+                </div>
+
+                <a href="dashboard.html" class="btn btn-outline-light btn-sm">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <h3 class="fw-bold">My Bookings</h3>
+        <p class="text-secondary">View your bus booking details.</p>
+
+        <div class="card booking-list-card mt-4">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold">Booking Details</h5>
+                    <span class="badge bg-success">Confirmed</span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>Booking ID: <strong>BK001</strong></p>
+                        <p>Bus Name: <strong>Express Bus</strong></p>
+                        <p>Vehicle No: <strong>NB-1234</strong></p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p>From: <strong>Colombo</strong></p>
+                        <p>To: <strong>Rathnapura</strong></p>
+                        <p>Travel Date: <strong>2026-12-10</strong></p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <p>Departure: <strong>08:00 AM</strong></p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p>Seat Numbers: <strong>01, 02</strong></p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p>Total Amount: <strong class="text-danger">Rs. 3,000</strong></p>
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button class="btn btn-danger btn-sm" disabled>Cancel Booking</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card booking-list-card mt-3">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold">Booking Details</h5>
+                    <span class="badge bg-secondary">Completed</span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>Booking ID: <strong>BK002</strong></p>
+                        <p>Bus Name: <strong>Luxury Bus</strong></p>
+                        <p>Vehicle No: <strong>NC-5678</strong></p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p>From: <strong>Rathnapura</strong></p>
+                        <p>To: <strong>Colombo</strong></p>
+                        <p>Travel Date: <strong>2026-11-25</strong></p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <p>Departure: <strong>09:30 AM</strong></p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p>Seat Numbers: <strong>05</strong></p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p>Total Amount: <strong class="text-danger">Rs. 2,000</strong></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/date-time.js"></script>
+
+</body>
+</html>
