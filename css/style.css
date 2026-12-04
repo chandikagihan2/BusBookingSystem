@@ -273,5 +273,16 @@ body {
     padding: 10px;
 }
 
+/* vendor booking */
+
+.vendor-bookings-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.vendor-bookings-card table {
+    margin-bottom: 0;
+}
 
 
