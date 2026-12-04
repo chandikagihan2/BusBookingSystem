@@ -286,3 +286,38 @@ body {
 }
 
 
+/* Admin control */
+
+.admin-summary-card,
+.admin-panel-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.admin-summary-card {
+    padding: 8px;
+}
+
+.admin-summary-card h3 {
+    font-weight: bold;
+}
+
+.admin-panel-card {
+    margin-bottom: 30px;
+}
+
+.admin-panel-card table {
+    margin-bottom: 0;
+}
+
+.admin-panel-card .nav-link {
+    color: #333;
+}
+
+.admin-panel-card .nav-link.active {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+
