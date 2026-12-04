@@ -102,3 +102,22 @@ body {
 .dashboard-card p {
     color: #666;
 }
+
+
+/* search Css */
+
+.search-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.search-card .form-label {
+    font-weight: 600;
+}
+
+.search-card .form-control,
+.search-card .form-select {
+    padding: 10px;
+}
+
