@@ -173,7 +173,7 @@ body {
 }
 
 .seat.booked {
-    background-color: #777;
+    background-color: #0cc8ee;
     color: white;
     border-color: #777;
     cursor: not-allowed;
