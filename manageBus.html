@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUSES_C.COM - Manage Buses</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="vDashboard.html">BUSES_C.COM</a>
+
+            <div class="d-flex align-items-center">
+                <div class="text-white text-end me-3">
+                    <div id="currentDate" class="small"></div>
+                    <div id="currentTime" class="fw-bold"></div>
+                </div>
+                <a href="vDashboard.html" class="btn btn-outline-light btn-sm">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h3 class="fw-bold">Manage Buses</h3>
+                <p class="text-secondary">View and manage your registered buses.</p>
+            </div>
+
+            <a href="addBus.html" class="btn btn-danger">Add New Bus</a>
+        </div>
+
+        <div class="card manage-bus-card mt-4">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Bus ID</th>
+                                <th>Bus Name</th>
+                                <th>Vehicle Number</th>
+                                <th>Bus Type</th>
+                                <th>Total Seats</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>01</td>
+                                <td>Normal Bus</td>
+                                <td>NB-1234</td>
+                                <td>Normal</td>
+                                <td>54</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" disabled>Edit</button>
+                                    <button class="btn btn-sm btn-danger" disabled>Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>02</td>
+                                <td>Luxury Bus</td>
+                                <td>NC-5678</td>
+                                <td>Luxury</td>
+                                <td>49</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" disabled>Edit</button>
+                                    <button class="btn btn-sm btn-danger" disabled>Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>03</td>
+                                <td>Express Bus</td>
+                                <td>NA-7890</td>
+                                <td>Semi Luxury</td>
+                                <td>58</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" disabled>Edit</button>
+                                    <button class="btn btn-sm btn-danger" disabled>Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dateTime.js"></script>
+
+</body>
+</html>
