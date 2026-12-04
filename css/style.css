@@ -84,3 +84,21 @@ body {
   border-color: #16a34a;
   color: #ffffff;
 }
+
+/* Dashboard Css */
+
+
+.dashboard-card {
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h5 {
+    font-weight: bold;
+}
+
+.dashboard-card p {
+    color: #666;
+}
