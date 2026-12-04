@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
 
     <nav class="navbar navbar-dark bg-dark">
@@ -16,10 +17,13 @@
             <a class="navbar-brand fw-bold" href="dashboard.html">
                 BUSES_C.COM
             </a>
-
-            <a href="dashboard.html" class="btn btn-outline-light btn-sm">
-                Dashboard
-            </a>
+            <div class="text-white text-end me-3">
+                <div id="currentDate" class="small"></div>
+                <div id="currentTime" class="fw-bold"></div>
+                <a href="dashboard.html" class="btn btn-outline-light btn-sm">
+                    Dashboard
+                </a>
+            </div>
         </div>
     </nav>
 
@@ -33,8 +37,7 @@
 
                 <h5 class="fw-bold mb-4">Journey Details</h5>
 
-                <form id="searchForm">
-
+                <form id="searchForm" action="search-results.html">
                     <div class="row g-3">
 
                         <div class="col-md-6">
@@ -83,6 +86,9 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/date-time.js"></script>
+
 
 </body>
+
 </html>
