@@ -1,3 +1,4 @@
+
 function apiRequest(endpoint, method = "GET", data = null) {
 
     const options = {
@@ -12,6 +13,6 @@ function apiRequest(endpoint, method = "GET", data = null) {
         options.body = JSON.stringify(data);
     }
 
-    return fetch(api.freeprojectapi.com/api/BusBooking + endpoint, options)
+    return fetch(API_BASE_URL + endpoint, options)
         .then(response => response.json());
 }
