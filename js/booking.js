@@ -1,62 +1,73 @@
 
 let selectedSeats = [];
 
-let ticketPrice = Number(document.getElementById("ticketPrice").innerText);
 
-document.querySelectorAll(".seat:not(.booked)").forEach(seat => {
+// Seat Booking Page
+if (document.getElementById("passengerForm")) {
 
-    seat.addEventListener("click", function () {
+    let ticketPrice = Number(document.getElementById("ticketPrice").innerText);
 
-        let seatNo = this.innerText;
+    document.querySelectorAll(".seat:not(.booked)").forEach(seat => {
 
-        if (selectedSeats.includes(seatNo)) {
+        seat.addEventListener("click", function () {
 
-            selectedSeats = selectedSeats.filter(number => number !== seatNo);
+            let seatNo = this.innerText;
 
-            this.classList.remove("selected");
+            if (selectedSeats.includes(seatNo)) {
+                selectedSeats = selectedSeats.filter(number => number !== seatNo);
+                this.classList.remove("selected");
+            } else {
+                selectedSeats.push(seatNo);
+                this.classList.add("selected");
+            }
 
-        } else {
+            document.getElementById("selectedSeats").innerText =
+                selectedSeats.length > 0 ? selectedSeats.join(", ") : "None";
 
-            selectedSeats.push(seatNo);
+            let total = selectedSeats.length * ticketPrice;
 
-            this.classList.add("selected");
-        }
+            document.getElementById("totalPrice").innerText =
+                "Rs. " + total.toLocaleString();
 
-        document.getElementById("selectedSeats").innerText =
-            selectedSeats.length > 0 ? selectedSeats.join(", ") : "None";
-
-        let total = selectedSeats.length * ticketPrice;
-
-        document.getElementById("totalPrice").innerText =
-            "Rs. " + total.toLocaleString();
+        });
 
     });
 
-});
 
-let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
-let urlParams = new URLSearchParams(window.location.search);
-let scheduleId = Number(urlParams.get("scheduleId"));
+    let urlParams = new URLSearchParams(window.location.search);
+    let scheduleId = Number(urlParams.get("scheduleId"));
 
-document.getElementById("passengerForm").addEventListener("submit", function (event) {
 
-    event.preventDefault();
+    document.getElementById("passengerForm").addEventListener("submit", function (event) {
 
-    let passengerName = document.getElementById("passengerName").value;
-    let phoneNumber = document.getElementById("phoneNumber").value;
-    let age = Number(document.getElementById("passengerAge").value);
-    let gender = document.getElementById("passengerGender").value;
-
-    let bookingPassengers = [];
-
-    selectedSeats.forEach(seatNo => {
+        event.preventDefault();
 
         if (selectedSeats.length === 0) {
             document.getElementById("bookingMessage").innerHTML =
                 '<p class="text-danger">Please select at least one seat.</p>';
             return;
         }
+
+        let passengerName = document.getElementById("passengerName").value;
+        let age = Number(document.getElementById("passengerAge").value);
+        let gender = document.getElementById("passengerGender").value;
+
+        let bookingPassengers = [];
+
+        selectedSeats.forEach(seatNo => {
+
+            bookingPassengers.push({
+                passengerId: 0,
+                bookingId: 0,
+                passengerName: passengerName,
+                age: age,
+                gender: gender,
+                seatNo: Number(seatNo)
+            });
+
+        });
 
         let bookingData = {
             bookingId: 0,
@@ -68,6 +79,8 @@ document.getElementById("passengerForm").addEventListener("submit", function (ev
 
         apiRequest("/PostBusBooking", "POST", bookingData)
             .then(result => {
+
+                localStorage.setItem("lastBookingId", result.bookingId);
 
                 document.getElementById("bookingMessage").innerHTML =
                     '<div class="alert alert-success">Booking Successful!</div>';
@@ -88,18 +101,12 @@ document.getElementById("passengerForm").addEventListener("submit", function (ev
 
                 selectedSeats = [];
 
-                document.querySelectorAll(".seat.selected").forEach(seat => {
-                    seat.classList.remove("selected");
-                });
-
                 document.getElementById("selectedSeats").innerText = "None";
-
                 document.getElementById("totalPrice").innerText = "Rs. 0";
 
                 document.getElementById("passengerForm").reset();
 
-            }
-            )
+            })
             .catch(error => {
 
                 document.getElementById("bookingMessage").innerHTML =
@@ -109,15 +116,64 @@ document.getElementById("passengerForm").addEventListener("submit", function (ev
 
             });
 
-        bookingPassengers.push({
-            passengerId: 0,
-            bookingId: 0,
-            passengerName: passengerName,
-            age: age,
-            gender: gender,
-            seatNo: Number(seatNo)
-        });
-
     });
 
-});
+}
+
+
+// My Bookings Page
+function loadMyBookings() {
+
+    let bookingBox = document.getElementById("myBookingsList");
+
+    if (!bookingBox) {
+        return;
+    }
+
+    let bookingId = localStorage.getItem("lastBookingId");
+
+    if (!bookingId) {
+        bookingBox.innerHTML =
+            '<div class="alert alert-warning">No bookings found.</div>';
+        return;
+    }
+
+    apiRequest("/GetBusBooking?id=" + bookingId, "GET")
+        .then(booking => {
+
+            bookingBox.innerHTML = `
+                <div class="card booking-list-card">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold">Booking Details</h5>
+                            <span class="badge bg-success">Confirmed</span>
+                        </div>
+
+                        <hr>
+
+                        <p>Booking ID: <strong>${booking.bookingId}</strong></p>
+
+                        <p>Customer ID: <strong>${booking.custId}</strong></p>
+
+                        <p>Schedule ID: <strong>${booking.scheduleId}</strong></p>
+
+                        <p>Booking Date:
+                            <strong>${new Date(booking.bookingDate).toLocaleString()}</strong>
+                        </p>
+
+                    </div>
+                </div>
+            `;
+
+        })
+        .catch(error => {
+
+            bookingBox.innerHTML =
+                '<div class="alert alert-danger">Unable to load booking details.</div>';
+
+            console.log(error);
+
+        });
+
+}
