@@ -63,7 +63,6 @@ function loadBusSchedules() {
                 resultBox.appendChild(card);
 
             });
-            localStorage.setItem("lastBookingId", result.bookingId);
         })
         .catch(error => {
 
