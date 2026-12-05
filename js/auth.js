@@ -94,3 +94,10 @@ function handleRegister(event) {
                 '<p class="text-danger mt-3">Something went wrong.</p>';
         });
 }
+
+// logout 
+
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+}
